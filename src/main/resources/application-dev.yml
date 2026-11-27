@@ -1,0 +1,22 @@
+# Perfil "dev": banco local (docker compose up -d) -> pode testar à vontade, inclusive excluir.
+# Credenciais abaixo são só do container local.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5433/frenteloja
+    username: frenteloja
+    password: frenteloja
+  jpa:
+    show-sql: true
+
+app:
+  security:
+    user:
+      password: user123
+    admin:
+      password: admin123
+  clientes:
+    permitir-exclusao-fisica: true
+
+logging:
+  level:
+    br.com.frenteloja: DEBUG

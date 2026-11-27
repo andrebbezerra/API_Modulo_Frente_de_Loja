@@ -1,0 +1,9 @@
+target/
+.idea/
+*.iml
+.env
+*.log
+.vscode/
+.DS_Store
+# mantém a configuração de execução compartilhada do IntelliJ
+!.run/

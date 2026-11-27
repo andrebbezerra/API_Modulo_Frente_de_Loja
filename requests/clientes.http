@@ -1,0 +1,55 @@
+### Cliente HTTP do IntelliJ: abra este arquivo e clique no ▶ ao lado de cada requisição.
+### Perfil dev: usuario/user123 (USER) e admin/admin123 (ADMIN)
+
+@host = http://localhost:8080
+
+### Listar (página 0, 50 por página)
+GET {{host}}/api/v1/clientes?page=0&size=50
+Authorization: Basic usuario user123
+
+### Segunda página, ordenada por nome
+GET {{host}}/api/v1/clientes?page=1&sort=nomeCliente,asc
+Authorization: Basic usuario user123
+
+### Procurar por código
+GET {{host}}/api/v1/clientes/000001
+Authorization: Basic usuario user123
+
+### Incluir
+POST {{host}}/api/v1/clientes
+Authorization: Basic usuario user123
+Content-Type: application/json
+
+{
+  "codCliente": "900001",
+  "nomeCliente": "JOAO SILVA",
+  "razSocial": "JOAO DA SILVA",
+  "cgc": "123.456.789-09",
+  "pesJur": "F",
+  "ruaEnd": "RUA DAS FLORES",
+  "numeroEnd": "100",
+  "bairroEnd": "BOA VIAGEM",
+  "cidadeEnd": 1,
+  "codVendedor": 1
+}
+
+### Atualizar
+PUT {{host}}/api/v1/clientes/900001
+Authorization: Basic usuario user123
+Content-Type: application/json
+
+{
+  "nomeCliente": "JOAO S. ATUAL",
+  "razSocial": "JOAO DA SILVA",
+  "cgc": "123.456.789-09",
+  "pesJur": "F",
+  "ruaEnd": "RUA DAS FLORES",
+  "numeroEnd": "200",
+  "bairroEnd": "BOA VIAGEM",
+  "cidadeEnd": 1,
+  "codVendedor": 1
+}
+
+### Deletar (somente admin)
+DELETE {{host}}/api/v1/clientes/900001
+Authorization: Basic admin admin123

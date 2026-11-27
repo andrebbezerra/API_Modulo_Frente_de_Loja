@@ -1,0 +1,65 @@
+# Configuração base (perfil padrão = banco real, tudo via variáveis de ambiente).
+# Nenhum segredo fica neste arquivo: ele vai para o GitHub.
+spring:
+  application:
+    name: api-frente-loja
+
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+
+  jpa:
+    open-in-view: false          # evita consultas "escondidas" na camada web
+    hibernate:
+      ddl-auto: none             # IMPORTANTE: o Hibernate NUNCA altera a estrutura do banco
+    properties:
+      hibernate:
+        jdbc.time_zone: America/Recife
+
+  data:
+    web:
+      pageable:
+        default-page-size: 50
+        max-page-size: 100       # ninguém consegue pedir 1 milhão de linhas
+
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+app:
+  security:
+    user:
+      username: usuario
+      password: ${APP_USER_PASSWORD}
+    admin:
+      username: admin
+      password: ${APP_ADMIN_PASSWORD}
+  clientes:
+    # Proteção: a base real tem dados que não podem ser apagados.
+    permitir-exclusao-fisica: ${CLIENTES_PERMITIR_EXCLUSAO_FISICA:false}
+  kafka:
+    enabled: ${KAFKA_ENABLED:false}
+    topico-clientes: frenteloja.clientes.v1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when-authorized
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  pattern:
+    level: "%5p [%X{requestId:-}]"
+  level:
+    root: INFO
+    br.com.frenteloja: INFO
