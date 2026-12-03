@@ -40,6 +40,9 @@ app:
   clientes:
     # Proteção: a base real tem dados que não podem ser apagados.
     permitir-exclusao-fisica: ${CLIENTES_PERMITIR_EXCLUSAO_FISICA:false}
+  pedidos:
+    # Proteção: a base real tem dados que não podem ser apagados.
+    permitir-exclusao-fisica: ${PEDIDOS_PERMITIR_EXCLUSAO_FISICA:false}
   kafka:
     enabled: ${KAFKA_ENABLED:false}
     topico-clientes: frenteloja.clientes.v1
