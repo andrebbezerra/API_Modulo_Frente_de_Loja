@@ -1,0 +1,43 @@
+### Exemplos HTTP para itens de pedido de venda (perfil dev: usuario/user123 e admin/admin123)
+
+@host = http://localhost:8080
+
+### Listar itens (página 0, 50 por página)
+GET {{host}}/api/v1/itens-pedido-venda?page=0&size=50
+Authorization: Basic usuario user123
+
+### Procurar item (empresa/filial/tipo/pedido/item)
+GET {{host}}/api/v1/itens-pedido-venda/1/1/PED/1/1
+Authorization: Basic usuario user123
+
+### Incluir um item em um pedido existente
+POST {{host}}/api/v1/itens-pedido-venda
+Authorization: Basic usuario user123
+Content-Type: application/json
+
+{
+  "empresa": 1,
+  "filial": 1,
+  "tipo": "PED",
+  "pedido": 1,
+  "item": 3,
+  "produto": 100001,
+  "qtd": 2.0000,
+  "vlrunit": 49.9000,
+  "aliqIpi": 5.00,
+  "vendedor": 1
+}
+
+### Atualizar valores comerciais do item
+PUT {{host}}/api/v1/itens-pedido-venda/1/1/PED/1/3
+Authorization: Basic usuario user123
+Content-Type: application/json
+
+{
+  "qtd": 3.0000,
+  "vlrunit": 49.9000
+}
+
+### Excluir item (somente admin e com exclusão física habilitada)
+DELETE {{host}}/api/v1/itens-pedido-venda/1/1/PED/1/3
+Authorization: Basic admin admin123
