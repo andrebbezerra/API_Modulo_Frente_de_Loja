@@ -119,9 +119,6 @@ public class PedidoVenda {
     @Column(name = "cfo", columnDefinition = "numeric(6,0)", nullable = false)
     private Integer cfo = 0;
 
-    /** numeric(4,0) NOT NULL DEFAULT 0. */
-    @Column(name = "qtdit", columnDefinition = "numeric(4,0)", nullable = false)
-    private Integer qtdit = 0;
 
     /** numeric(2,0) NOT NULL DEFAULT 0. */
     @Column(name = "flag", columnDefinition = "numeric(2,0)", nullable = false)
@@ -144,20 +141,8 @@ public class PedidoVenda {
     private BigDecimal financ = BigDecimal.ZERO;
 
     /** numeric(14,4) NOT NULL DEFAULT 0. */
-    @Column(name = "tot_merc", precision = 14, scale = 4, nullable = false)
-    private BigDecimal totMerc = BigDecimal.ZERO;
-
-    /** numeric(14,4) NOT NULL DEFAULT 0. */
-    @Column(name = "tot_ipi", precision = 14, scale = 4, nullable = false)
-    private BigDecimal totIpi = BigDecimal.ZERO;
-
-    /** numeric(14,4) NOT NULL DEFAULT 0. */
     @Column(name = "desconto", precision = 14, scale = 4, nullable = false)
     private BigDecimal desconto = BigDecimal.ZERO;
-
-    /** timestamptz NOT NULL DEFAULT now(). */
-    @Column(name = "data_alt", nullable = false)
-    private OffsetDateTime dataAlt;
 
     /** numeric(14,4) NOT NULL DEFAULT 0. */
     @Column(name = "frete", precision = 14, scale = 4, nullable = false)
@@ -248,9 +233,6 @@ public class PedidoVenda {
         if (data == null) {
             data = LocalDate.now();
         }
-        if (dataAlt == null) {
-            dataAlt = OffsetDateTime.now();
-        }
         if (dtInclusao == null) {
             dtInclusao = OffsetDateTime.now();
         }
@@ -271,44 +253,5 @@ public class PedidoVenda {
         return getClass().hashCode();
     }
 
-    /*
-     * ===================== RELACIONAMENTOS OPCIONAIS =====================
-     * Descomente cada bloco quando a entidade correspondente existir no projeto.
-     * Todos usam insertable/updatable = false onde a coluna já é escrita pela PK ou
-     * onde a FK é opcional e deve continuar vindo de outro ponto do sistema.
-     *
-     * // item 2: (empresa, filial) -> esparam  [com @MapsId, ver javadoc da classe]
-     * @ManyToOne(fetch = FetchType.LAZY)
-     * @JoinColumns({
-     *     @JoinColumn(name = "empresa", referencedColumnName = "empresa", insertable = false, updatable = false),
-     *     @JoinColumn(name = "filial",  referencedColumnName = "filial",  insertable = false, updatable = false)
-     * })
-     * private Esparam parametros;
-     *
-     * // item 3: (filial, condicao, empresa) -> escondic  [condicao é nullable]
-     * @Column(name = "condicao")
-     * private Integer condicao;
-     *
-     * @ManyToOne(fetch = FetchType.LAZY)
-     * @JoinColumns({
-     *     @JoinColumn(name = "filial",   referencedColumnName = "filial", insertable = false, updatable = false),
-     *     @JoinColumn(name = "condicao", referencedColumnName = "codigo", insertable = false, updatable = false),
-     *     @JoinColumn(name = "empresa",  referencedColumnName = "empresa", insertable = false, updatable = false)
-     * })
-     * private Escondic condicaoPagamento;
-     *
-     * // item 4: tipo -> estipped  [tipo é parte da PK]
-     * @ManyToOne(fetch = FetchType.LAZY)
-     * @JoinColumn(name = "tipo", referencedColumnName = "tipo", insertable = false, updatable = false)
-     * private Estipped tipoPedido;
-     *
-     * // item 5: id_tbl_nfe -> nf.tbl_nfe(id_nfe)  [nullable]
-     * @Column(name = "id_tbl_nfe")
-     * private Integer idTblNfe;
-     *
-     * @ManyToOne(fetch = FetchType.LAZY)
-     * @JoinColumn(name = "id_tbl_nfe", referencedColumnName = "id_nfe", insertable = false, updatable = false)
-     * private TblNfe nfe;
-     */
 }
 
