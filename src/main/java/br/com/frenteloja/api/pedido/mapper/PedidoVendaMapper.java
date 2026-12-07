@@ -55,7 +55,6 @@ public class PedidoVendaMapper {
         pv.setFreteNfe(Boolean.FALSE);
         pv.setGeraBoleto("N");
         pv.setGeraBordero("N");
-        pv.setDataAlt(OffsetDateTime.now());
         pv.setDtInclusao(OffsetDateTime.now());
         return pv;
     }
@@ -70,8 +69,6 @@ public class PedidoVendaMapper {
         if (r.frete() != null) pv.setFrete(r.frete());
         if (r.montagem() != null) pv.setMontagem(r.montagem());
 
-        // data_alt = data da última alteração (o DEFAULT now() do banco não vale no UPDATE)
-        pv.setDataAlt(OffsetDateTime.now());
     }
 
     public PedidoVendaResponse toResponse(PedidoVenda pv) {
@@ -81,9 +78,8 @@ public class PedidoVendaMapper {
                 pv.getCliente() != null ? pv.getCliente().getCodCliente() : null,
                 pv.getData(), pv.getLocalSaida(), pv.getVendedor(),
                 pv.getEntrada(), pv.getDesconto(), pv.getFrete(), pv.getMontagem(),
-                pv.getTotMerc(), pv.getTotIpi(), pv.getTotIcms(), pv.getTotIcmsSt(), pv.getVlrDiversos(),
-                pv.getBloqueado(), pv.getFechado(),
-                pv.getDataAlt(), pv.getDtInclusao());
+                pv.getTotIcms(), pv.getTotIcmsSt(), pv.getVlrDiversos(),
+                pv.getBloqueado(), pv.getFechado(),pv.getDtInclusao());
     }
 
     private static Integer valorOu(Integer valor, int padrao) {

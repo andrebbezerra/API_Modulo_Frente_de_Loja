@@ -29,13 +29,10 @@ public record PedidoVendaResponse(
         BigDecimal totMerc,
         BigDecimal totIpi,
         BigDecimal totIcms,
-        BigDecimal totIcmsSt,
-        BigDecimal vlrDiversos,
 
         String bloqueado,
         String fechado,
 
-        OffsetDateTime dataAlt,
-        OffsetDateTime dtInclusao
+        OffsetDateTime dataAlt
 ) {
 }
