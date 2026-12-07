@@ -79,7 +79,7 @@ Eventos `CRIADO`/`ATUALIZADO`/`EXCLUIDO` vão para o tópico `frenteloja.cliente
 
 - Swagger UI: http://localhost:8080/swagger-ui.html (botão **Authorize**, Basic)
 - Health: http://localhost:8080/actuator/health
-- Exemplos prontos para o IntelliJ: [`requests/clientes.http`](requests/clientes.http)
+- Exemplos prontos para o IntelliJ: [`requests/clientes.http`](requests/clientes.http) e [`requests/itens-pedido-venda.http`](requests/itens-pedido-venda.http)
 
 Perfil `dev`: `usuario/user123` (USER) e `admin/admin123` (ADMIN).
 
@@ -107,6 +107,6 @@ docs/PASSO_A_PASSO.md  guia didático
 
 ## Roadmap
 - [x] Clientes
-- [ ] Pedidos e itens do pedido
+- [x] Pedidos e itens do pedido
 - [ ] Produtos
 - [ ] JWT/OAuth2, Testcontainers, Dockerfile e CI (GitHub Actions)

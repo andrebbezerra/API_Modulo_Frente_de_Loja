@@ -3,7 +3,9 @@ package br.com.frenteloja.api.cliente;
 import br.com.frenteloja.api.cliente.config.ClienteProperties;
 import br.com.frenteloja.api.cliente.dto.ClienteCreateRequest;
 import br.com.frenteloja.api.cliente.dto.ClienteResponse;
+import br.com.frenteloja.api.cliente.dto.ClienteUpdateRequest;
 import br.com.frenteloja.api.cliente.entity.Cliente;
+import br.com.frenteloja.api.cliente.event.ClienteEvent;
 import br.com.frenteloja.api.cliente.mapper.ClienteMapper;
 import br.com.frenteloja.api.cliente.repository.ClienteRepository;
 import br.com.frenteloja.api.cliente.service.ClienteService;
@@ -23,6 +25,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.when;
 
 /** Teste unitário do service: sem Spring e sem banco (Mockito simula o repository). */
@@ -61,6 +65,7 @@ class ClienteServiceTest {
         assertEquals("3", r.codRegTrib());
         assertEquals(BigDecimal.ZERO, r.valorCont());
         assertEquals(Boolean.FALSE, r.cepOk());
+        verify(eventos).publishEvent(any(ClienteEvent.class));
     }
 
     @Test
@@ -72,6 +77,36 @@ class ClienteServiceTest {
     @Test
     void deletarComExclusaoDesabilitadaNaoToca_noBanco() {
         assertThrows(OperacaoNaoPermitidaException.class, () -> service(false).deletarCliente("900001"));
-        verifyNoInteractions(repository);
+        verifyNoInteractions(repository, eventos);
+    }
+
+    @Test
+    void atualizarModificaEntidadeGerenciadaEPublicaEvento() {
+        Cliente cliente = new Cliente();
+        cliente.setCodCliente("900001");
+        when(repository.findById("900001")).thenReturn(Optional.of(cliente));
+        ClienteUpdateRequest request = new ClienteUpdateRequest("MARIA", "MARIA LTDA", "456", "J",
+                "RUA B", "20", "CENTRO", 2, 2, null, null, null, null);
+
+        ClienteResponse resposta = service(false).atualizarCliente("900001", request);
+
+        assertEquals("MARIA", resposta.nomeCliente());
+        assertEquals("MARIA LTDA", resposta.razSocial());
+        verify(repository, never()).save(any(Cliente.class));
+        verify(eventos).publishEvent(any(ClienteEvent.class));
+    }
+
+    @Test
+    void deletarComExclusaoPermitidaRemoveEPublicaEvento() {
+        Cliente cliente = new Cliente();
+        cliente.setCodCliente("900001");
+        cliente.setNomeCliente("JOAO");
+        when(repository.findById("900001")).thenReturn(Optional.of(cliente));
+
+        service(true).deletarCliente("900001");
+
+        verify(repository).delete(cliente);
+        verify(repository).flush();
+        verify(eventos).publishEvent(any(ClienteEvent.class));
     }
 }

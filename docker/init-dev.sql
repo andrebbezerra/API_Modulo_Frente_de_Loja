@@ -1,7 +1,8 @@
 -- =====================================================================================
 -- Banco LOCAL de estudo: CLIENTES (public.crcli) + PEDIDOS (public.espedven)
+-- + ITENS DE PEDIDO (public.esiteven)
 -- Versões REDUZIDAS do DDL real: PK + colunas NOT NULL (as mesmas que a API mapeia),
--- com os mesmos DEFAULTs, FKs e CHECKs. Uma coluna NÃO mapeada em cada tabela
+-- com os mesmos DEFAULTs, FKs e CHECKs. Uma coluna NÃO mapeada em crcli/espedven
 -- (crcli.email, espedven.obs1) serve para provar que a API não a sobrescreve.
 -- Idempotente: pode rodar mais de uma vez no mesmo banco.
 --
@@ -9,7 +10,7 @@
 --   1. gecidade (FK do crcli)
 --   2. crcli
 --   3. esparam, estipped, escondic, nf.tbl_nfe (FKs do espedven)
---   4. espedven + carga de teste
+--   4. espedven + esiteven + carga de teste
 -- =====================================================================================
 
 
@@ -172,7 +173,40 @@ CREATE TABLE IF NOT EXISTS public.espedven (
 );
 -- Obs.: o DDL real do espedven não tem CHECK, então não inventei nenhum aqui.
 
--- --- 2.3 Carga de referência --------------------------------------------------------
+-- --- 2.3 Itens de pedido ------------------------------------------------------------
+
+CREATE TABLE IF NOT EXISTS public.esiteven (
+    empresa        numeric(4,0)  NOT NULL DEFAULT 0,
+    filial         numeric(4,0)  NOT NULL DEFAULT 0,
+    tipo           varchar(3)    NOT NULL DEFAULT ' ',
+    pedido         numeric(10,0) NOT NULL DEFAULT 0,
+    item           numeric(4,0)  NOT NULL DEFAULT 0,
+    produto        numeric(6,0)  NOT NULL DEFAULT 0,
+    qtd            numeric(12,4) NOT NULL DEFAULT 0,
+    desct          numeric(14,4) NOT NULL DEFAULT 0,
+    vlrunit        numeric(14,4) NOT NULL DEFAULT 0,
+    totven         numeric(14,4) NOT NULL DEFAULT 0,
+    aliq_ipi       numeric(6,2)  NOT NULL DEFAULT 0,
+    valor_ipi      numeric(14,4) NOT NULL DEFAULT 0,
+    vendedor       numeric(4,0)  NOT NULL DEFAULT 0,
+    valor_mont     numeric(12,2) NOT NULL DEFAULT 0,
+    cfop           numeric(6,0)  NOT NULL DEFAULT 0,
+    qtde_ref       numeric(12,2) NOT NULL DEFAULT 0,
+    plano_ref      numeric(2,0)  NOT NULL DEFAULT 0,
+    tipo_ref       numeric(2,0)  NOT NULL DEFAULT 0,
+    vlr_ref        numeric(14,2) NOT NULL DEFAULT 0,
+    qtde_garantia  numeric(12,4) NOT NULL DEFAULT 0,
+    plano_gar      numeric(2,0)  NOT NULL DEFAULT 0,
+    vlr_garantia   numeric(14,2) NOT NULL DEFAULT 0,
+    tipo_entrega   varchar(1)    NOT NULL DEFAULT ' ',
+    sku_kit        numeric(6,0)  NOT NULL DEFAULT 0,
+    CONSTRAINT esiteven_pkey PRIMARY KEY (empresa, filial, tipo, pedido, item),
+    CONSTRAINT esiteven_espedven_fkey FOREIGN KEY (empresa, filial, tipo, pedido)
+        REFERENCES public.espedven (empresa, filial, tipo, pedido)
+        ON UPDATE CASCADE ON DELETE RESTRICT
+);
+
+-- --- 2.4 Carga de referência --------------------------------------------------------
 
 INSERT INTO public.esparam (empresa, filial) VALUES
     (1, 1), (1, 2), (2, 1)
@@ -196,7 +230,7 @@ INSERT INTO nf.tbl_nfe (id_nfe, numero, serie) VALUES
     (1001, 1, '1'), (1002, 2, '1'), (1003, 3, '1')
 ON CONFLICT DO NOTHING;
 
--- --- 2.4 Carga de pedidos -----------------------------------------------------------
+-- --- 2.5 Carga de pedidos -----------------------------------------------------------
 
 -- 120 pedidos PED na filial 1: 3 páginas de 50 (mesma lógica da carga de clientes).
 -- Variam vendedor, condição, bloqueado/fechado e data para os filtros e ordenações.
@@ -253,6 +287,15 @@ VALUES (1, 1, 'PED', 999, current_date, '000001', 1, 1,
         1002, 'PEDIDO COMPLETO PARA TESTE')
 ON CONFLICT DO NOTHING;
 
--- --- 2.5 Conferência rápida ---------------------------------------------------------
+-- Itens de exemplo para pedidos existentes (pedido 1 e pedido de demonstração 999).
+INSERT INTO public.esiteven (empresa, filial, tipo, pedido, item, produto, qtd, vlrunit, totven,
+                             aliq_ipi, valor_ipi, vendedor)
+VALUES
+    (1, 1, 'PED', 1,   1, 100001, 2.0000, 49.9000, 99.8000, 5.00, 4.9900, 1),
+    (1, 1, 'PED', 1,   2, 100002, 1.0000, 25.0000, 25.0000, 0.00, 0.0000, 2),
+    (1, 1, 'PED', 999, 1, 100003, 3.0000, 12.5000, 37.5000, 5.00, 1.8750, 1)
+ON CONFLICT DO NOTHING;
+
+-- --- 2.6 Conferência rápida ---------------------------------------------------------
 -- SELECT tipo, filial, count(*) FROM public.espedven GROUP BY tipo, filial ORDER BY 1, 2;
 --   PED 1 -> 121 | PED 2 -> 5 | ORC 1 -> 3
