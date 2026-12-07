@@ -16,7 +16,8 @@ app:
       password: admin123
   clientes:
     permitir-exclusao-fisica: true
-
+  pedidos:
+    permitir-exclusao-fisica: true
 logging:
   level:
     br.com.frenteloja: DEBUG

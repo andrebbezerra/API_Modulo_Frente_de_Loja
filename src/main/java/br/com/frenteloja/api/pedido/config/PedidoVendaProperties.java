@@ -7,5 +7,5 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * permitirExclusaoFisica = false por padrão: protege os dados reais da base.
  */
 @ConfigurationProperties(prefix = "app.pedidos")
-public record PedidoProperties(boolean permitirExclusaoFisica) {
+public record PedidoVendaProperties(boolean permitirExclusaoFisica) {
 }

@@ -63,7 +63,7 @@ import java.time.OffsetDateTime;
 @Getter
 @Setter
 @NoArgsConstructor
-public class Pedido {
+public class PedidoVenda {
 
     // ======================= CHAVE PRIMÁRIA COMPOSTA =======================
 
@@ -259,7 +259,7 @@ public class Pedido {
     // Igualdade baseada na PK composta (mesmo critério da entidade Cliente).
     @Override
     public boolean equals(Object o) {
-        return this == o || (o instanceof Pedido outro
+        return this == o || (o instanceof PedidoVenda outro
                 && empresa != null && empresa.equals(outro.empresa)
                 && filial != null && filial.equals(outro.filial)
                 && tipo != null && tipo.equals(outro.tipo)
